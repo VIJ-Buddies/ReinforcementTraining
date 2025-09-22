@@ -1,0 +1,212 @@
+<?xml version="1.0"?>
+<robot name="hybrid_robocar">
+
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <box size="0.4 0.2 0.1"/>
+            </geometry>
+            <material name="blue">
+                <color rgba="0 0 1 1"/>
+            </material>
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.4 0.2 0.1"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="5.0"/>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <inertia ixx="0.1" ixy="0.0" ixz="0.0" iyy="0.1" iyz="0.0" izz="0.1"/>
+        </inertial>
+    </link>
+
+    <link name="front_right_wheel_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.05" length="0.04"/>
+            </geometry>
+            <material name="black">
+                <color rgba="0 0 0 1"/>
+            </material>
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="0.05" length="0.04"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.5"/>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+        </inertial>
+    </link>
+    <link name="front_left_wheel_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.05" length="0.04"/>
+            </geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="0.05" length="0.04"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.5"/>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+        </inertial>
+    </link>
+    <link name="back_right_wheel_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.05" length="0.04"/>
+            </geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="0.05" length="0.04"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.5"/>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+        </inertial>
+    </link>
+    <link name="back_left_wheel_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.05" length="0.04"/>
+            </geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry>
+                <cylinder radius="0.05" length="0.04"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="0.5"/>
+            <origin rpy="0 0 0" xyz="0 0 0"/>
+            <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001"/>
+        </inertial>
+    </link>
+
+    <link name="front_sensor_link">
+        <visual>
+            <geometry>
+                <sphere radius="0.01"/>
+            </geometry>
+            <material name="red">
+                <color rgba="1 0 0 1"/>
+            </material>
+        </visual>
+    </link>
+    <link name="back_sensor_link">
+        <visual>
+            <geometry>
+                <sphere radius="0.01"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
+    <link name="right_sensor_link">
+        <visual>
+            <geometry>
+                <sphere radius="0.01"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
+    <link name="left_sensor_link">
+        <visual>
+            <geometry>
+                <sphere radius="0.01"/>
+            </geometry>
+            <material name="red"/>
+        </visual>
+    </link>
+
+    <link name="raspi_link">
+        <visual>
+            <geometry>
+                <box size="0.085 0.056 0.01"/>
+            </geometry>
+            <material name="green">
+                <color rgba="0 1 0 1"/>
+            </material>
+        </visual>
+    </link>
+    <link name="imu_link">
+        <visual>
+            <geometry>
+                <box size="0.03 0.03 0.01"/>
+            </geometry>
+            <material name="white">
+                <color rgba="1 1 1 1"/>
+            </material>
+        </visual>
+    </link>
+
+    <joint name="front_right_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="front_right_wheel_link"/>
+        <origin xyz="0.15 -0.12 0" rpy="1.5708 0 0"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+    <joint name="front_left_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="front_left_wheel_link"/>
+        <origin xyz="-0.15 -0.12 0" rpy="1.5708 0 0"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+    <joint name="back_right_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="back_right_wheel_link"/>
+        <origin xyz="0.15 0.12 0" rpy="1.5708 0 0"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+    <joint name="back_left_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="back_left_wheel_link"/>
+        <origin xyz="-0.15 0.12 0" rpy="1.5708 0 0"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <joint name="front_sensor_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="front_sensor_link"/>
+        <origin xyz="0.2 0 0.05" rpy="0 0 0"/>
+    </joint>
+    <joint name="back_sensor_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="back_sensor_link"/>
+        <origin xyz="-0.2 0 0.05" rpy="0 0 3.14159"/>
+    </joint>
+    <joint name="right_sensor_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="right_sensor_link"/>
+        <origin xyz="0 -0.1 0.05" rpy="0 0 -1.5708"/>
+    </joint>
+    <joint name="left_sensor_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="left_sensor_link"/>
+        <origin xyz="0 0.1 0.05" rpy="0 0 1.5708"/>
+    </joint>
+
+    <joint name="raspi_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="raspi_link"/>
+        <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    </joint>
+    <joint name="imu_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="imu_link"/>
+        <origin xyz="0 0 0.06" rpy="0 0 0"/>
+    </joint>
+</robot>
